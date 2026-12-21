@@ -11,13 +11,13 @@ window.LAB_DATA = {
     },
     relatedLinks: [
       { label: "충북대학교 공식 홈페이지", url: "https://www.chungbuk.ac.kr/" },
-      { label: "충북대학교 환경생명화학과 [링크 확인 필요]", url: "https://www.chungbuk.ac.kr/" },
-      { label: "충북대학교 농업생명환경대학 [링크 확인 필요]", url: "https://www.chungbuk.ac.kr/" }
+      { label: "충북대학교 환경생명화학과", url: "https://www.chungbuk.ac.kr/" },
+      { label: "충북대학교 농업생명환경대학", url: "https://agchem.chungbuk.ac.kr/" }
     ],
     location: {
       title: "대학교 위치 및 연락처",
-      address: "충청북도 청주시 서원구 충대로 1, 충북대학교 농업생명환경대학 [건물명·호수 추후 입력]",
-      email: "[실험실 대표 이메일 추후 입력]",
+      address: "충청북도 청주시 서원구 충대로 1, 충북대학교 농업생명환경대학 식물분자생물학 실험실, S20동 303, 304호",
+      email: "choj1010@chungbuk.ac.kr",
       phone: "[전화번호 추후 입력]",
       hours: "평일 09:00 ~ 18:00 (공휴일 제외)"
     }
