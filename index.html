@@ -6,7 +6,6 @@
   <title>식물분자생물학 실험실 | 충북대학교 환경생명화학과</title>
   <meta name="description" content="충북대학교 농업생명환경대학 환경생명화학과 식물분자생물학 실험실(지도교수 조성환) 공식 홈페이지" />
 
-  <!-- Fonts: Pretendard & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,12 +14,12 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- 상단 네비게이션 -->
-  <header class="site-header" id="top">
+  <!-- 상단 헤더: 실험실명 + 바로 옆 메뉴바 -->
+  <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand">
+      <a href="#home" class="brand" data-page-link="home">
         <span class="brand-main">식물분자생물학 실험실</span>
-        <span class="brand-sub">충북대학교 환경생명화학과</span>
+        <span class="brand-sub">Plant Molecular Biology Lab · CBNU</span>
       </a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">
@@ -30,114 +29,132 @@
       </button>
 
       <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
-        <a href="#home">홈</a>
-        <a href="#research">연구분야</a>
-        <a href="#people">구성원</a>
-        <a href="#publications">논문·과제</a>
-        <a href="#news">소식·갤러리</a>
-        <a href="#contact" class="nav-cta">위치·지원</a>
+        <a href="#home" class="nav-link" data-page-link="home">홈</a>
+        <a href="#research" class="nav-link" data-page-link="research">연구분야</a>
+
+        <!-- 구성원 드롭다운: 교수님 / 멤버 분리 -->
+        <div class="nav-dropdown" id="peopleDropdown">
+          <button type="button" class="nav-link dropdown-trigger" id="peopleTrigger" aria-expanded="false">
+            구성원 <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#professor" class="dropdown-link" data-page-link="professor">교수님</a>
+            <a href="#members" class="dropdown-link" data-page-link="members">멤버</a>
+          </div>
+        </div>
+
+        <a href="#publications" class="nav-link" data-page-link="publications">논문·과제</a>
+        <a href="#news" class="nav-link" data-page-link="news">소식·갤러리</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- 1. Hero 섹션 -->
-    <section class="hero" id="home">
-      <div class="container hero-inner">
-        <p class="hero-affiliation" id="heroAffiliation"></p>
-        <h1 class="hero-title" id="heroTitle"></h1>
-        <p class="hero-subtitle" id="heroSubtitle"></p>
+  <main class="main-content">
+    <!-- [탭 1] 홈: 간단한 설명 + 관련 홈페이지 + 대학교 위치 -->
+    <section class="page-view active" id="page-home">
+      <div class="home-banner">
+        <div class="container">
+          <p class="hero-affiliation" id="heroAffiliation"></p>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-subtitle" id="heroSubtitle"></p>
+        </div>
+      </div>
 
-        <div class="hero-keywords" id="heroKeywords"></div>
+      <div class="container home-info-section">
+        <div class="home-grid">
+          <article class="info-card">
+            <h2 class="card-heading">실험실 소개</h2>
+            <p class="card-text" id="homeIntroText"></p>
+            <div class="home-notice" id="homeNotice"></div>
+          </article>
 
-        <div class="hero-actions">
-          <a href="#research" class="btn btn-primary">연구분야 살펴보기</a>
-          <a href="#contact" class="btn btn-outline">학부연구생·대학원 문의</a>
+          <article class="info-card">
+            <h2 class="card-heading">관련 홈페이지</h2>
+            <ul class="link-list" id="relatedLinks"></ul>
+          </article>
         </div>
 
-        <div class="hero-notice" id="heroNotice"></div>
+        <article class="info-card location-card" id="homeLocation"></article>
       </div>
     </section>
 
-    <!-- 2. 연구분야 & 보유 장비 -->
-    <section class="section" id="research">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Research</span>
-          <h2 class="section-title">연구분야 및 보유 장비</h2>
-          <p class="section-desc">세부 연구 주제와 분석 장비 목록은 추후 실제 데이터로 손쉽게 교체할 수 있도록 구성되어 있습니다.</p>
+    <!-- [탭 2] 연구분야 -->
+    <section class="page-view" id="page-research">
+      <div class="page-banner">
+        <div class="container">
+          <span class="page-label">Research</span>
+          <h1 class="page-title">연구분야</h1>
+          <p class="page-desc">실험실의 주요 연구 주제와 보유 분석 장비를 소개합니다.</p>
         </div>
-
+      </div>
+      <div class="container page-body">
         <div class="grid grid-3" id="researchGrid"></div>
 
         <div class="equipment-box">
-          <h3 class="sub-heading">주요 보유 장비 및 분석 시설</h3>
+          <h2 class="sub-heading">주요 보유 장비 및 분석 시설</h2>
           <div class="equipment-list" id="equipmentList"></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 구성원 -->
-    <section class="section section-alt" id="people">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">People</span>
-          <h2 class="section-title">구성원</h2>
-          <p class="section-desc">식물분자생물학 실험실을 이끌어가는 연구진을 소개합니다.</p>
+    <!-- [탭 3-1] 구성원 > 교수님 -->
+    <section class="page-view" id="page-professor">
+      <div class="page-banner">
+        <div class="container">
+          <span class="page-label">People · Professor</span>
+          <h1 class="page-title">교수님</h1>
+          <p class="page-desc">지도교수 소개 및 연락처 정보입니다.</p>
         </div>
+      </div>
+      <div class="container page-body">
+        <div id="piContainer"></div>
+      </div>
+    </section>
 
-        <div class="pi-card-wrap" id="piContainer"></div>
-
-        <h3 class="sub-heading group-heading">대학원생 및 학부연구생</h3>
+    <!-- [탭 3-2] 구성원 > 멤버 -->
+    <section class="page-view" id="page-members">
+      <div class="page-banner">
+        <div class="container">
+          <span class="page-label">People · Members</span>
+          <h1 class="page-title">멤버</h1>
+          <p class="page-desc">대학원생 및 학부연구생 구성원을 소개합니다.</p>
+        </div>
+      </div>
+      <div class="container page-body">
         <div class="grid grid-3" id="membersGrid"></div>
       </div>
     </section>
 
-    <!-- 4. 논문·과제 (연도 필터 포함) -->
-    <section class="section" id="publications">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Publications &amp; Projects</span>
-          <h2 class="section-title">논문 및 수행 과제</h2>
-          <p class="section-desc">연도별 버튼을 눌러 연구 성과를 필터링할 수 있습니다.</p>
+    <!-- [탭 4] 논문·과제 -->
+    <section class="page-view" id="page-publications">
+      <div class="page-banner">
+        <div class="container">
+          <span class="page-label">Publications &amp; Projects</span>
+          <h1 class="page-title">논문·과제</h1>
+          <p class="page-desc">연도별 논문, 학회 발표, 수행 과제 실적입니다.</p>
         </div>
-
+      </div>
+      <div class="container page-body">
         <div class="filter-bar" id="pubFilters" role="tablist" aria-label="연도 필터"></div>
         <div class="pub-list" id="pubList"></div>
       </div>
     </section>
 
-    <!-- 5. 소식·갤러리 -->
-    <section class="section section-alt" id="news">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">News &amp; Gallery</span>
-          <h2 class="section-title">실험실 소식</h2>
-          <p class="section-desc">학회 참가, 논문 게재, 세미나 및 실험실 주요 일정을 전합니다.</p>
+    <!-- [탭 5] 소식·갤러리 -->
+    <section class="page-view" id="page-news">
+      <div class="page-banner">
+        <div class="container">
+          <span class="page-label">News &amp; Gallery</span>
+          <h1 class="page-title">소식·갤러리</h1>
+          <p class="page-desc">학회 참가, 논문 게재, 세미나 및 실험실 소식을 전합니다.</p>
         </div>
-
-        <div class="grid grid-3" id="newsGrid"></div>
       </div>
-    </section>
-
-    <!-- 6. 위치·지원 안내 -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Contact &amp; Join Us</span>
-          <h2 class="section-title">위치 및 지원 안내</h2>
-          <p class="section-desc">식물분자생물학 연구에 관심 있는 학생 및 연구자들의 문의를 환영합니다.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="info-card" id="contactInfo"></div>
-          <div class="info-card join-card" id="joinInfo"></div>
-        </div>
+      <div class="container page-body">
+        <div class="grid grid-3" id="newsGrid"></div>
       </div>
     </section>
   </main>
 
-  <!-- 푸터 -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
